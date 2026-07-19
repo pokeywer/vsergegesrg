@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloStream - Stream Free Movies, TV Shows & Anime</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icon packages -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+    <header>
+        <div class="navbar container">
+            <div class="logo" id="logo-home">
+                <i class="fa-solid fa-wind logo-icon"></i>
+                <span>Velo<span class="highlight">Stream</span></span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" data-type="trending">Home</a>
+                <a href="#" class="nav-link" data-type="movies">Movies</a>
+                <a href="#" class="nav-link" data-type="anime">Anime</a>
+                <a href="#" class="nav-link" data-type="watchlist">
+                    <i class="fa-solid fa-heart"></i> Watchlist <span class="badge" id="watchlist-badge">0</span>
+                </a>
+            </nav>
+
+            <div class="search-box">
+                <input type="text" id="global-search" placeholder="Search movies, anime, series...">
+                <button id="search-trigger-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Showcase Hero Area -->
+    <section class="hero" id="hero-showcase">
+        <div class="hero-gradient"></div>
+        <div class="hero-content container">
+            <span class="featured-badge"><i class="fa-solid fa-circle-play"></i> Spotlight Release</span>
+            <h1 id="hero-title">Loading Spotlight...</h1>
+            <p id="hero-overview">Fetching current database plot details, trailers, and stream maps...</p>
+            <div class="hero-meta">
+                <span class="rating"><i class="fa-solid fa-star"></i> <span id="hero-rating">N/A</span></span>
+                <span id="hero-year" class="meta-tag">2024</span>
+                <span id="hero-media-type" class="meta-tag">MOVIE</span>
+            </div>
+            <div class="hero-actions">
+                <button class="btn btn-primary" id="hero-play"><i class="fa-solid fa-play"></i> STREAM NOW</button>
+                <button class="btn btn-secondary" id="hero-watchlist"><i class="fa-solid fa-plus"></i> WATCHLIST</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Library Showcase -->
+    <main class="container">
+        <!-- Genre Filter Bar -->
+        <div class="genre-bar">
+            <h2 id="catalog-header">Trending Highlights</h2>
+            <div class="genre-container">
+                <select id="genre-select">
+                    <option value="all">All Genres</option>
+                    <option value="28">Action</option>
+                    <option value="12">Adventure</option>
+                    <option value="16">Animation / Anime</option>
+                    <option value="35">Comedy</option>
+                    <option value="14">Fantasy</option>
+                    <option value="878">Sci-Fi</option>
+                    <option value="18">Drama</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Catalog Card Grid -->
+        <section class="grid-section">
+            <div class="grid" id="catalog-grid">
+                <!-- Javascript will load actual items directly from TMDB here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cinematic Video Stream Player Modal Overlay -->
+    <div class="cinema-overlay" id="cinema-modal">
+        <div class="cinema-box">
+            <span class="close-cinema" id="close-modal-btn">&times;</span>
+            
+            <div class="cinema-split">
+                <!-- Video stream feed left -->
+                <div class="stream-feed">
+                    <div class="server-control">
+                        <div class="active-title">
+                            <span class="pulse-indicator"></span>
+                            <span id="video-stream-title">Sintel Stream</span>
+                        </div>
+                        <div class="server-list">
+                            <button class="server-item active" data-srv="vidsrc-to">Server 1 (To)</button>
+                            <button class="server-item" data-srv="vidsrc-me">Server 2 (Me)</button>
+                            <button class="server-item" data-srv="embed-su">Server 3 (Su)</button>
+                            <button class="server-item" data-srv="smashy">Server 4 (Smashy)</button>
+                        </div>
+                    </div>
+
+                    <!-- Stream Iframe Canvas -->
+                    <div class="iframe-container">
+                        <iframe id="stream-iframe" src="" allowfullscreen frameborder="0" scrolling="no" allow="autoplay; encrypted-media"></iframe>
+                    </div>
+
+                    <!-- Dynamic TV/Anime Series Episode Grid -->
+                    <div class="episodes-container" id="episodes-panel">
+                        <div class="episodes-header">
+                            <h3><i class="fa-solid fa-list-ol"></i> Episode Directory</h3>
+                            <select id="season-selector">
+                                <!-- Filled dynamically -->
+                            </select>
+                        </div>
+                        <div class="episodes-grid" id="episodes-grid">
+                            <!-- Populated with real episodes based on season selected -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info sidebar right -->
+                <div class="meta-sidebar">
+                    <img id="meta-poster" src="" alt="Poster">
+                    <div class="meta-details">
+                        <h2 id="meta-title">Media title</h2>
+                        <div class="meta-row">
+                            <span id="meta-rating" class="rating"><i class="fa-solid fa-star"></i> 8.5</span>
+                            <span id="meta-year" class="meta-badge">2024</span>
+                            <span id="meta-type" class="meta-badge">MOVIE</span>
+                        </div>
+                        <p id="meta-desc">No movie outline provided.</p>
+                        <button class="btn btn-secondary w-100" id="meta-watchlist-btn"><i class="fa-solid fa-plus"></i> WATCHLIST</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-wrap container">
+            <div class="footer-logo">
+                <i class="fa-solid fa-wind logo-icon"></i> VeloStream
+            </div>
+            <p>VeloStream indexes links to external streaming platforms. We do not host copyrighted files on our server. All streams are sourced directly from public network APIs.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-discord"></i></a>
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#"><i class="fa-brands fa-reddit"></i></a>
+            </div>
+            <p class="creator-tag">Website made by Lance A. Melencion.</p>
+            <p class="copyright">&copy; 2025 VeloStream Portal. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
